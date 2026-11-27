@@ -28,14 +28,13 @@ packages without authorization.
   create a hosted release.
 - **Prepare:** update the version, release notes, and intended references; run
   all gates. Do not publish, tag, or push.
-- **Publish:** includes preparation, but actual publication still requires
-  explicit authorization for the exact package and version after the dry-run
-  result is known.
+- **Publish** covers preparation and publication after the dry run succeeds.
+  Use the authorization already given for the exact package and version.
 
-A request to “prepare”, “validate”, “cut”, or “get ready for” a release does
-not authorize `dart pub publish`, tag creation, pushing, or a GitHub release.
-Treat those as separate external mutations. Do not add `--force` merely to
-bypass an interactive confirmation.
+Treat “prepare”, “validate”, “cut”, and “get ready for” as preparation requests.
+Confirm scope for publication, tags, pushes, and hosted releases when the
+request or repository workflow leaves it unclear. Preserve interactive
+confirmation unless the authorized release workflow specifies otherwise.
 
 ## Required workflow
 
@@ -53,9 +52,9 @@ bypass an interactive confirmation.
    replacement; preserve historical changelog entries and intentional
    compatibility examples.
 5. Run formatting, analysis, tests, documentation validation, package-content
-   validation, and `dart pub publish --dry-run` as detailed in the checklist.
-   Stop on a failure or unexplained warning. Never report release readiness
-   from a partial gate.
+   validation, and the publish dry run for the package type. Use the commands
+   in the checklist. Resolve failures and unexplained warnings before reporting
+   release readiness.
 6. Review the final diff and package file list for unrelated work, secrets,
    drafts, generated output, or missing public documentation. Stage and commit
    only when requested, using the repository's commit convention.
@@ -67,3 +66,10 @@ bypass an interactive confirmation.
 After publishing, verify that the new version is visible from the intended
 registry. A published version is immutable: if its contents are wrong, do not
 attempt to overwrite it; prepare a new version.
+
+## Output
+
+Report the package and target version, the release baseline and reason for the
+version bump, any files changed, and the result of each required check. Include
+the dry-run result and blockers that remain. After publication, link to the
+verified registry entry.

@@ -35,19 +35,19 @@ Otherwise use this structure for each finding:
 
 ### MF-01 — <short title>
 
-**Location:**  
+**Location:**\
 Exact section, paragraph, code block, diagram, or nearby text.
 
-**Current issue:**  
+**Current issue:**\
 Describe exactly what is wrong.
 
-**Why it matters:**  
+**Why it matters:**\
 Explain the incorrect or misleading mental model.
 
-**Recommended fix:**  
+**Recommended fix:**\
 Describe the smallest correct fix.
 
-**Suggested wording/code:**  
+**Suggested wording/code:**\
 Provide replacement text or code only when useful.
 
 Continue as MF-02, MF-03, and so on.

@@ -1,48 +1,40 @@
 # hoc081098-agent-skills
 
-A personal knowledge base of reusable agent skills for software engineering workflows.
+Reusable playbooks for software engineering agents. Open the relevant skill
+for the required context, workflow, and expected output.
 
-This repository is intentionally **instruction/playbook-focused**. It does not contain demo apps or product code.
+## 1. Android code review
 
-## Purpose
+Review Android and Kotlin PRs for lifecycle safety, coroutine cancellation,
+dependency direction, and test coverage. Report findings by severity with file
+locations and suggested fixes. [android-code-review](.agents/skills/android-code-review/SKILL.md)
 
-Use this repo to store concise, practical skills that agents can repeatedly apply across projects, especially for:
-- Android (Kotlin)
-- Flutter
-- iOS
-- ASP.NET (C#)
-- Architecture reviews
-- Code review workflows
+## 2. Flutter architecture
 
-## Repository Structure
+Design or refactor a Flutter feature, or review a large PR. Assess feature
+boundaries, state management, dependency direction, and test strategy. Propose
+a structure and incremental migration steps. [flutter-architecture](.agents/skills/flutter-architecture/SKILL.md)
 
-```text
-.agents/
-  skills/
-    android-code-review/
-      SKILL.md
-    flutter-architecture/
-      SKILL.md
-    ios-guidelines/
-      SKILL.md
-    aspnet-backend-review/
-      SKILL.md
-AGENTS.md
-README.md
-```
+## 3. iOS guidelines
 
-## How to Use
+Apply Swift engineering checks during PR review, implementation planning, or
+release preparation. Check optional handling, UIKit and SwiftUI updates, closure
+captures, lifecycle cleanup, and recovery paths. [ios-guidelines](.agents/skills/ios-guidelines/SKILL.md)
 
-1. Pick a skill folder from `.agents/skills/`.
-2. Read `SKILL.md` and gather the required inputs/context.
-3. Execute the checklist/workflow in order.
-4. Produce outputs in the format described by the skill.
-5. Adapt using the “when to use / when not to use” notes.
+## 4. ASP.NET backend review
 
-## Expanding the Knowledge Base
+Review ASP.NET API and service changes for contract compatibility, authorization,
+input validation, async C# usage, and data access. Report risks, recommended fixes,
+and pre-merge checks. [aspnet-backend-review](.agents/skills/aspnet-backend-review/SKILL.md)
 
-When adding a new skill:
-- Create `.agents/skills/<skill-name>/SKILL.md`.
-- Keep instructions concise and reusable.
-- Prefer checklists, validation criteria, and clear deliverables.
-- Update this README if structure or usage guidance changes.
+## 5. Technical article review
+
+Review technical claims across prose, code, diagrams, and images. Use this skill
+for a full publication review or a scoped technical correction. A full review
+provides a verdict, supporting findings, and verification limits. [final-technical-article-reviewer](.agents/skills/final-technical-article-reviewer/SKILL.md)
+
+## 6. Dart and Flutter package release
+
+Audit or prepare a package release by reviewing public API changes, checking the
+version and changelog, and running the publish dry run. Follow the same workflow
+through publication when authorized. [release-dart-flutter-package](.agents/skills/release-dart-flutter-package/SKILL.md)

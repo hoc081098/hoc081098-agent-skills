@@ -151,11 +151,19 @@ Use repository commands first. Otherwise use these defaults:
 
 6. **Package contents and pub validation**
 
+   For a pure Dart package, run the Dart command. [Dart pub publish](https://dart.dev/tools/pub/cmd/pub-lish)
+
    ```bash
    dart pub publish --dry-run
    ```
 
-   Run this from the package being released. Inspect the complete package file
+   For a Flutter package or plugin, run the Flutter command. [Flutter package publication](https://docs.flutter.dev/packages-and-plugins/developing-packages#publishing-your-package)
+
+   ```bash
+   flutter pub publish --dry-run
+   ```
+
+   Run the command from the package being released. Inspect the complete package file
    list and every warning. Confirm that private notes, credentials, temporary
    files, coverage, generated sites, and unintended examples are excluded and
    that required licenses, docs, sources, and metadata are included.
@@ -181,10 +189,10 @@ Before declaring readiness, confirm:
 - the release commit and working tree satisfy repository policy.
 
 Before an explicitly authorized publication, repeat the version, commit, clean
-state, and dry-run checks. Run `dart pub publish` only from the resolved
-package directory. Treat tag creation, commit push, tag push, hosted release
-creation, and announcement as separate actions requiring their own scope or
-repository workflow.
+state, and dry-run checks. Run the same publish command with `--dry-run` removed
+from the resolved package directory. Treat tag creation, commit push, tag push,
+hosted release creation, and announcement as separate actions requiring their
+own scope or repository workflow.
 
 After publication, verify the registry page and published metadata. If
 publication succeeds but a later step fails, do not republish the same version;
