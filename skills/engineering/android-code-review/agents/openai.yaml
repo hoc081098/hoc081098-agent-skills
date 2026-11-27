@@ -1,0 +1,3 @@
+interface:
+  display_name: "Android Code Review"
+  short_description: "Review Android and Kotlin pull requests"
