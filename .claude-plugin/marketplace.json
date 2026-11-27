@@ -1,0 +1,15 @@
+{
+  "name": "hoc081098",
+  "description": "Reusable software engineering skills",
+  "owner": {
+    "name": "hoc081098",
+    "url": "https://github.com/hoc081098"
+  },
+  "plugins": [
+    {
+      "name": "hoc081098-agent-skills",
+      "source": "./",
+      "description": "Engineering reviews, package releases, and technical article reviews"
+    }
+  ]
+}

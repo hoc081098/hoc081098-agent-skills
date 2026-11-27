@@ -1,3 +1,11 @@
+---
+name: android-code-review
+description: >-
+  Review Android and Kotlin code changes for lifecycle safety, coroutine
+  cancellation, architecture boundaries, and regression coverage. Use for
+  Android pull requests and release-risk reviews involving code changes.
+---
+
 # android-code-review
 
 ## Goal

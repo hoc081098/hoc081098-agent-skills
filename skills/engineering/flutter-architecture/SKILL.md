@@ -1,3 +1,11 @@
+---
+name: flutter-architecture
+description: >-
+  Design, refactor, or review Flutter feature architecture. Use for feature
+  boundaries, state management, dependency direction, testing strategy, and
+  incremental migrations.
+---
+
 # flutter-architecture
 
 ## Goal

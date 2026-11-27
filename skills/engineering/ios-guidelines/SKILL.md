@@ -1,3 +1,11 @@
+---
+name: ios-guidelines
+description: >-
+  Review or plan Swift changes for iOS. Use for UIKit and SwiftUI updates,
+  optional handling, memory and lifecycle management, recovery behavior,
+  and release readiness.
+---
+
 # ios-guidelines
 
 ## Goal

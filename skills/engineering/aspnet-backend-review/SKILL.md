@@ -1,3 +1,11 @@
+---
+name: aspnet-backend-review
+description: >-
+  Review ASP.NET API and service changes for contract compatibility, C# async
+  usage, authentication, authorization, input validation, and data access. Use
+  for backend pull requests and design audits.
+---
+
 # aspnet-backend-review
 
 ## Goal

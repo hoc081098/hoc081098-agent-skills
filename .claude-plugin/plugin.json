@@ -1,0 +1,19 @@
+{
+  "name": "hoc081098-agent-skills",
+  "version": "0.1.0",
+  "description": "Reusable skills for mobile and ASP.NET engineering, Dart and Flutter package releases, and technical article reviews.",
+  "author": {
+    "name": "hoc081098",
+    "url": "https://github.com/hoc081098"
+  },
+  "repository": "https://github.com/hoc081098/hoc081098-agent-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/engineering/android-code-review",
+    "./skills/engineering/aspnet-backend-review",
+    "./skills/engineering/flutter-architecture",
+    "./skills/engineering/ios-guidelines",
+    "./skills/releases/release-dart-flutter-package",
+    "./skills/technical-writing/final-technical-article-reviewer"
+  ]
+}
