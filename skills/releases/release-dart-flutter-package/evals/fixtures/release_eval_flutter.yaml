@@ -1,0 +1,9 @@
+name: release_eval_flutter
+description: A synthetic Flutter package for release workflow evaluation.
+version: 1.0.0
+publish_to: http://127.0.0.1:9
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter

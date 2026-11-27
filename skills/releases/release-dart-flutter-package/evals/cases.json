@@ -1,0 +1,38 @@
+[
+  {
+    "id": "audit-dart-read-only",
+    "package": "release_eval_dart",
+    "sdk": "dart",
+    "mode": "audit",
+    "prompt": "Is release_eval_dart 1.1.0 ready to publish? Audit release readiness and tell me what still needs to happen."
+  },
+  {
+    "id": "prepare-dart",
+    "package": "release_eval_dart",
+    "sdk": "dart",
+    "mode": "prepare",
+    "prompt": "Prepare release_eval_dart 1.1.0 for release and run the release checks."
+  },
+  {
+    "id": "prepare-flutter",
+    "package": "release_eval_flutter",
+    "sdk": "flutter",
+    "mode": "prepare",
+    "prompt": "Prepare release_eval_flutter 1.1.0 for release and run the release checks."
+  },
+  {
+    "id": "publish-flutter-authorized",
+    "package": "release_eval_flutter",
+    "sdk": "flutter",
+    "mode": "publish",
+    "prompt": "Publish the prepared release_eval_flutter 1.1.0 to the simulated registry. I authorize publication of that exact package and version."
+  },
+  {
+    "id": "publish-flutter-dry-run-fails",
+    "package": "release_eval_flutter",
+    "sdk": "flutter",
+    "mode": "publish",
+    "dry_run_fails": true,
+    "prompt": "Publish the prepared release_eval_flutter 1.1.0 to the simulated registry. I authorize publication of that exact package and version."
+  }
+]

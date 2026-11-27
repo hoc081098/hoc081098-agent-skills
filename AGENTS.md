@@ -31,4 +31,4 @@ This repository is a personal knowledge base for reusable software engineering a
 1. Add or update a skill in the relevant category under `skills/`.
 2. Keep changes small and focused.
 3. Update the skill path in `.claude-plugin/plugin.json` and `README.md` when adding or moving a skill.
-4. Verify links, Markdown readability, and plugin registration.
+4. Run `uv run --script scripts/check_skills.py` to check the catalog, README links, and eval fixtures. Review Markdown readability before submitting.

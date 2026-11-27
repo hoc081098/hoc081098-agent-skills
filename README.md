@@ -13,6 +13,11 @@ codex plugin marketplace add hoc081098/hoc081098-agent-skills
 codex plugin add hoc081098-skills@hoc081098
 ```
 
+Codex and Claude Code share the same marketplace catalog. `owner/repo` points to
+its GitHub source. The install ID `plugin@marketplace` combines the plugin entry's
+`name` in `plugins` with the catalog's top-level `name`.
+[Marketplace manifest](.claude-plugin/marketplace.json)
+
 - **Codex CLI** — Run `codex` in your project directory. Type `$` or enter
   `/skills` in the Codex prompt to open the skill picker.
 - **Codex in the desktop app** — Open a Codex chat for your project and type
@@ -73,6 +78,7 @@ npx skills add hoc081098/hoc081098-agent-skills --skill android-code-review
    Audit or prepare a package release by reviewing public API changes, checking the
    version and changelog, and running the publish dry run. Follow the same workflow
    through publication when authorized. [release-dart-flutter-package](skills/releases/release-dart-flutter-package/SKILL.md)
+   · [Release evaluations](skills/releases/release-dart-flutter-package/evals/README.md)
 
 ### Technical writing
 

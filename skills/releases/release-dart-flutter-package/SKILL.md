@@ -24,8 +24,10 @@ packages without authorization.
 
 ## Distinguish preparation from publication
 
-- **Audit:** inspect and report; do not edit, commit, tag, push, publish, or
-  create a hosted release.
+- **Audit:** inspect and report. Use existing gate results and run read-only
+  checks in the checkout. Report gates that still need evidence. Run checks that
+  generate files, such as `dart doc`, in a disposable copy if execution is needed.
+  Preserve the working tree, Git history and refs, and publication state.
 - **Prepare:** update the version, release notes, and intended references; run
   all gates. Do not publish, tag, or push.
 - **Publish** covers preparation and publication after the dry run succeeds.
@@ -51,10 +53,10 @@ confirmation unless the authorized release workflow specifies otherwise.
    version. Audit search hits rather than applying a repository-wide blind
    replacement; preserve historical changelog entries and intentional
    compatibility examples.
-5. Run formatting, analysis, tests, documentation validation, package-content
-   validation, and the publish dry run for the package type. Use the commands
-   in the checklist. Resolve failures and unexplained warnings before reporting
-   release readiness.
+5. For preparation and publication, run formatting, analysis, tests,
+   documentation validation, package-content validation, and the publish dry
+   run for the package type. Use the commands in the checklist. Resolve failures
+   and unexplained warnings before reporting release readiness.
 6. Review the final diff and package file list for unrelated work, secrets,
    drafts, generated output, or missing public documentation. Stage and commit
    only when requested, using the repository's commit convention.
