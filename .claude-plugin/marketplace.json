@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "hoc081098-agent-skills",
+      "name": "hoc081098-skills",
       "source": "./",
       "description": "Engineering reviews, package releases, and technical article reviews"
     }

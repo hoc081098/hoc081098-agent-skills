@@ -6,21 +6,29 @@ Reusable agent skills for engineering, package releases, and technical writing.
 
 ### Codex
 
+Run these installation commands in a terminal.
+
 ```sh
 codex plugin marketplace add hoc081098/hoc081098-agent-skills
-codex plugin add hoc081098-agent-skills@hoc081098
+codex plugin add hoc081098-skills@hoc081098
 ```
 
-Start a new Codex session and type `$` to select a skill.
+- **Codex CLI** — Run `codex` in your project directory. Type `$` or enter
+  `/skills` in the Codex prompt to open the skill picker.
+- **Codex in the desktop app** — Open a Codex chat for your project and type
+  `$` in the message box to open the skill picker.
+
+To try a skill, select **Android Code Review** (`android-code-review`) and ask
+Codex to review the current Android diff for lifecycle and coroutine issues.
 
 ### Claude Code
 
 ```sh
-claude plugin install hoc081098-agent-skills --marketplace hoc081098/hoc081098-agent-skills
+claude plugin install hoc081098-skills --marketplace hoc081098/hoc081098-agent-skills
 ```
 
 Start a new Claude Code session and invoke a skill by its plugin-qualified name,
-for example `/hoc081098-agent-skills:android-code-review`.
+for example `/hoc081098-skills:android-code-review`.
 
 ### Individual skills
 
