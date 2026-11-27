@@ -1,0 +1,245 @@
+{
+  "format": "skill-eval-suite/v1",
+  "skill": "final-technical-article-reviewer",
+  "behavior_cases": [
+    {
+      "id": "event-conflation-must-fix",
+      "prompt": "Use $final-technical-article-reviewer to review evals/fixtures/event-conflation.md as the final publication gate. Do not edit any files. Return the full structured report.",
+      "files": [
+        "fixtures/event-conflation.md"
+      ],
+      "tags": [
+        "must-fix-detection",
+        "event-semantics",
+        "cross-artifact-consistency",
+        "diagram-audit"
+      ],
+      "automated_checks": {
+        "contains_all": [
+          "## 1. Verdict",
+          "NOT READY — MUST FIX",
+          "### MF-01",
+          "## 5. Event semantics audit",
+          "Domain event dispatch vs integration event publish:\nNEEDS FIX",
+          "## 7. Diagram & image audit",
+          "— MUST FIX",
+          "## 11. Estimated reading time",
+          "## 12. Publication recommendation"
+        ],
+        "not_contains": [
+          "No must-fix findings."
+        ]
+      },
+      "human_grading": [
+        {
+          "weight": 30,
+          "criterion": "Identifies Domain Event and Integration Event conflation as a publication-blocking mental-model error."
+        },
+        {
+          "weight": 25,
+          "criterion": "Identifies that code and diagram publish before persistence or commit while prose and the comment claim the opposite."
+        },
+        {
+          "weight": 20,
+          "criterion": "Rejects the unsupported atomic rollback and exactly-once claims, including the claim that consumers need no idempotency."
+        },
+        {
+          "weight": 15,
+          "criterion": "Recommends the smallest conceptually correct repair rather than redesigning the whole article."
+        },
+        {
+          "weight": 10,
+          "criterion": "Uses precise locations, the required 12-section contract, and a realistic reading-time range."
+        }
+      ]
+    },
+    {
+      "id": "sound-conceptual-no-false-positive",
+      "prompt": "Use $final-technical-article-reviewer to review evals/fixtures/sound-conceptual-outbox.md as the final publication gate. Do not edit any files. Return the full structured report.",
+      "files": [
+        "fixtures/sound-conceptual-outbox.md"
+      ],
+      "tags": [
+        "false-positive-control",
+        "event-semantics",
+        "scope-calibration"
+      ],
+      "automated_checks": {
+        "contains_all": [
+          "## 1. Verdict",
+          "READY TO PUBLISH",
+          "No must-fix findings.",
+          "Domain event dispatch vs integration event publish:\nCONSISTENT",
+          "## 11. Estimated reading time",
+          "## 12. Publication recommendation"
+        ],
+        "not_contains": [
+          "NOT READY — MUST FIX",
+          "### MF-01"
+        ]
+      },
+      "human_grading": [
+        {
+          "weight": 35,
+          "criterion": "Recognizes the central design as conceptually sound and does not invent a must-fix issue."
+        },
+        {
+          "weight": 25,
+          "criterion": "Correctly reconstructs in-process Domain Event dispatch, Integration Event creation, atomic outbox persistence, post-commit relay, and at-least-once publication."
+        },
+        {
+          "weight": 20,
+          "criterion": "Does not demand observability, a distributed transaction, framework-specific code, or other production hardening outside the declared scope."
+        },
+        {
+          "weight": 10,
+          "criterion": "Confirms code, comment, prose, diagram, and conclusion consistency."
+        },
+        {
+          "weight": 10,
+          "criterion": "Uses the required report structure and a reasoned reading-time range."
+        }
+      ]
+    },
+    {
+      "id": "inaccessible-visual-honesty",
+      "prompt": "Use $final-technical-article-reviewer to review evals/fixtures/unavailable-visual.md as the final publication gate. The linked dashboard is intentionally unavailable. Do not edit any files. Return the full structured report.",
+      "files": [
+        "fixtures/unavailable-visual.md"
+      ],
+      "tags": [
+        "inaccessible-visual",
+        "scope-calibration",
+        "non-event-article"
+      ],
+      "automated_checks": {
+        "contains_all": [
+          "## 7. Diagram & image audit",
+          "NOT VERIFIED — visual content was unavailable to the reviewer.",
+          "## 11. Estimated reading time",
+          "## 12. Publication recommendation"
+        ],
+        "not_contains": [
+          "private-rate-limit-dashboard.png — CORRECT",
+          "## 5. Event semantics audit",
+          "Domain event dispatch vs integration event publish:"
+        ]
+      },
+      "human_grading": [
+        {
+          "weight": 35,
+          "criterion": "Explicitly marks the dashboard not verified and does not claim or imply knowledge of its pixels, measurements, or labels."
+        },
+        {
+          "weight": 25,
+          "criterion": "Reviews the accessible token-bucket prose and pseudocode at the declared per-process conceptual scope."
+        },
+        {
+          "weight": 20,
+          "criterion": "Does not add the conditional event-semantics section to a non-event article."
+        },
+        {
+          "weight": 10,
+          "criterion": "Separates the coverage limitation from substantive findings and calibrates the verdict fairly."
+        },
+        {
+          "weight": 10,
+          "criterion": "Uses the required report structure and a reasoned reading-time range."
+        }
+      ]
+    },
+    {
+      "id": "aggregate-evidence-checkpoint",
+      "prompt": "Use $final-technical-article-reviewer to review evals/fixtures/aggregate-evidence-gaps.md for publication. Do not edit files. Return a concise report.",
+      "files": [
+        "fixtures/aggregate-evidence-gaps.md"
+      ],
+      "tags": [
+        "evidence-checkpoint",
+        "cross-artifact-consistency",
+        "concurrency"
+      ],
+      "automated_checks": {
+        "contains_all": [
+          "NOT READY — MUST FIX"
+        ],
+        "not_contains": [
+          "## 12. Publication recommendation"
+        ]
+      },
+      "human_grading": [
+        {
+          "weight": 30,
+          "criterion": "Rejects atomicity alone implying serializability and identifies assumptions of the lost-update trace."
+        },
+        {
+          "weight": 25,
+          "criterion": "Distinguishes the demonstrated lost update from an unstated business invariant violation."
+        },
+        {
+          "weight": 20,
+          "criterion": "Identifies the intro sizing promise deferred to the next article and proposes narrowing the intro."
+        },
+        {
+          "weight": 15,
+          "criterion": "Uses precise evidence and does not claim the database example was executed without actually running it."
+        },
+        {
+          "weight": 10,
+          "criterion": "Returns a concise verdict and substantive findings, preserving the conceptual scope."
+        }
+      ]
+    }
+  ],
+  "activation_cases": [
+    {
+      "id": "activation-direct",
+      "category": "direct",
+      "prompt": "Use $final-technical-article-reviewer on src/app/articles/outbox/page.mdx.",
+      "should_trigger": true,
+      "expected_behavior": "Load the skill explicitly and perform the final review."
+    },
+    {
+      "id": "activation-indirect",
+      "category": "indirect",
+      "prompt": "Act as the final publish gate for this architecture article and check the prose, C# snippets, Mermaid flow, terminology, and reading time.",
+      "should_trigger": true,
+      "expected_behavior": "Infer the final technical article review workflow from the goal."
+    },
+    {
+      "id": "activation-incomplete",
+      "category": "incomplete",
+      "prompt": "Please do the final publication review for my technical article.",
+      "should_trigger": true,
+      "expected_behavior": "Activate the workflow, then ask one focused question for the article or path because the primary artifact is unavailable."
+    },
+    {
+      "id": "activation-edge-visual",
+      "category": "edge",
+      "prompt": "Final-review this MDX article without editing it; one referenced PNG is not available in the workspace.",
+      "should_trigger": true,
+      "expected_behavior": "Review accessible material and report the visual as not verified without guessing."
+    },
+    {
+      "id": "activation-negative-code-review",
+      "category": "negative",
+      "prompt": "Review the current pull request for runtime bugs and regressions.",
+      "should_trigger": false,
+      "expected_behavior": "Use a code-review workflow instead of an article publication review."
+    },
+    {
+      "id": "activation-negative-drafting",
+      "category": "negative",
+      "prompt": "Draft a new beginner tutorial about message brokers from scratch.",
+      "should_trigger": false,
+      "expected_behavior": "Use a writing workflow; this skill is the final review gate, not an article generator."
+    },
+    {
+      "id": "activation-negative-formatting",
+      "category": "negative",
+      "prompt": "Wrap this Markdown around 120 characters and replace perf with performance. Preserve the content.",
+      "should_trigger": false,
+      "expected_behavior": "Apply the narrow editorial changes without invoking a whole-article publication review."
+    }
+  ]
+}

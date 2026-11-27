@@ -1,0 +1,4 @@
+interface:
+  display_name: "Final Technical Article Reviewer"
+  short_description: "Final publication gate for technical articles"
+  default_prompt: "Use $final-technical-article-reviewer to perform the final publication review of this technical article."

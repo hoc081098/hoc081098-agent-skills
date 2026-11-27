@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Dart/Flutter Package"
+  short_description: "Prepare and validate Dart or Flutter releases"
+  default_prompt: "Use $release-dart-flutter-package to prepare and validate this package release without publishing until explicitly authorized."
