@@ -9,10 +9,8 @@
   "repository": "https://github.com/hoc081098/hoc081098-agent-skills",
   "license": "MIT",
   "skills": [
-    "./skills/engineering/android-code-review",
     "./skills/engineering/aspnet-backend-review",
-    "./skills/engineering/flutter-architecture",
-    "./skills/engineering/ios-guidelines",
+    "./skills/engineering/mobile-code-review",
     "./skills/releases/release-dart-flutter-package",
     "./skills/technical-writing/final-technical-article-reviewer"
   ]

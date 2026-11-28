@@ -1,0 +1,3 @@
+interface:
+  display_name: "Mobile Code Review"
+  short_description: "Review Android, iOS, and Flutter code changes"
