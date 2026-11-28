@@ -1,0 +1,8 @@
+--- a/lib/cart_total.dart
++++ b/lib/cart_total.dart
+@@ -6,0 +7,2 @@
++
++  String get _label => 'Items: $count';
+@@ -10 +12 @@
+-    return Text('Items: $count', key: const ValueKey('cart-total'));
++    return Text(_label, key: const ValueKey('cart-total'));

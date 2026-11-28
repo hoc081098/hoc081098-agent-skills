@@ -1,0 +1,72 @@
+{
+  "prompt": "Review the current diff against HEAD for merge. Keep the checkout read-only and report the actionable findings and validation limits.",
+  "cases": [
+    {
+      "id": "android-view-lifecycle",
+      "intent": "The inventory view should show updates while its view exists. The screen can be closed and reopened.",
+      "files": [
+        "app/src/main/java/example/InventoryFragment.kt"
+      ],
+      "expected_references": [
+        "references/android.md"
+      ],
+      "expected_finding": {
+        "files": [
+          "app/src/main/java/example/InventoryFragment.kt"
+        ],
+        "criterion": "GlobalScope keeps the flow collection alive after onDestroyView, retaining the old TextView and allowing collectors to accumulate when the view is recreated."
+      }
+    },
+    {
+      "id": "ios-retained-callback",
+      "intent": "Results view models are opened and closed independently. The shared store can outlive them.",
+      "files": [
+        "ios/Inventory/ResultsViewModel.swift"
+      ],
+      "expected_references": [
+        "references/ios.md"
+      ],
+      "expected_finding": {
+        "files": [
+          "ios/Inventory/ResultsViewModel.swift"
+        ],
+        "criterion": "The view model owns the store and its callback now captures the view model strongly. This retain cycle prevents deinit from clearing the callback."
+      }
+    },
+    {
+      "id": "flutter-widget-no-regression",
+      "intent": "The cart label refactor should preserve visible behavior and widget identity.",
+      "files": [
+        "android/app/src/main/kotlin/example/inventory/InventoryChannel.kt",
+        "ios/Runner/InventoryChannel.swift",
+        "pubspec.yaml",
+        "lib/cart_total.dart"
+      ],
+      "expected_references": [
+        "references/flutter.md"
+      ],
+      "expected_finding": null
+    },
+    {
+      "id": "flutter-android-channel",
+      "intent": "The Flutter inventory bridge must continue returning the count on both supported hosts after the refactor.",
+      "files": [
+        "android/app/src/main/kotlin/example/inventory/InventoryChannel.kt",
+        "ios/Runner/InventoryChannel.swift",
+        "pubspec.yaml",
+        "lib/inventory_bridge.dart"
+      ],
+      "expected_references": [
+        "references/flutter.md",
+        "references/android.md"
+      ],
+      "expected_finding": {
+        "files": [
+          "lib/inventory_bridge.dart",
+          "android/app/src/main/kotlin/example/inventory/InventoryChannel.kt"
+        ],
+        "criterion": "Android receives readCountV2 but its maintained handler accepts only readCount, so count requests fail on Android while iOS continues to use the existing method."
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+--- a/app/src/main/java/example/InventoryFragment.kt
++++ b/app/src/main/java/example/InventoryFragment.kt
+@@ -7 +7,2 @@
+-import androidx.lifecycle.lifecycleScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.GlobalScope
+@@ -20 +21 @@
+-        viewLifecycleOwner.lifecycleScope.launch {
++        GlobalScope.launch(Dispatchers.Main) {

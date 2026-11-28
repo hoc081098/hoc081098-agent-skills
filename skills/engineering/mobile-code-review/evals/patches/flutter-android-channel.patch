@@ -1,0 +1,10 @@
+--- a/lib/inventory_bridge.dart
++++ b/lib/inventory_bridge.dart
+@@ -0,0 +1 @@
++import 'package:flutter/foundation.dart';
+@@ -9 +10,4 @@
+-    return _channel.invokeMethod<int>('readCount');
++    final method = defaultTargetPlatform == TargetPlatform.android
++        ? 'readCountV2'
++        : 'readCount';
++    return _channel.invokeMethod<int>(method);

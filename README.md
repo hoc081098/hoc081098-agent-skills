@@ -53,6 +53,7 @@ npx skills add hoc081098/hoc081098-agent-skills --skill mobile-code-review
    architecture boundaries, and regressions. Load checks for the affected
    platforms and report findings with file locations and evidence.
    [mobile-code-review](skills/engineering/mobile-code-review/SKILL.md)
+   · [Mobile review evaluations](skills/engineering/mobile-code-review/evals/README.md)
 
 2. **ASP.NET backend review**
 

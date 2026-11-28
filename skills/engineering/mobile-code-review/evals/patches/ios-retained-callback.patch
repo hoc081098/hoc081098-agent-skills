@@ -1,0 +1,7 @@
+--- a/ios/Inventory/ResultsViewModel.swift
++++ b/ios/Inventory/ResultsViewModel.swift
+@@ -15,2 +15,2 @@
+-        store.onUpdate = { [weak self] rows in
+-            self?.rows = rows
++        store.onUpdate = { rows in
++            self.rows = rows
