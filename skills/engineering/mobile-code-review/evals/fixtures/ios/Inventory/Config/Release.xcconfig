@@ -1,0 +1,3 @@
+// The Inventory app target selects this file for its release configuration.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.inventory
+CODE_SIGN_ENTITLEMENTS = Inventory/Inventory.entitlements

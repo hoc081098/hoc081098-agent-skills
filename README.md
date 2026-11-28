@@ -50,8 +50,8 @@ npx skills add hoc081098/hoc081098-agent-skills --skill mobile-code-review
 1. **Mobile code review**
 
    Review Android, iOS, and Flutter diffs for correctness, lifecycle safety,
-   architecture boundaries, and regressions. Load checks for the affected
-   platforms and report findings with file locations and evidence.
+   architecture boundaries, and regressions. Select platform and risk checks
+   from the diff and report findings with file locations and evidence.
    [mobile-code-review](skills/engineering/mobile-code-review/SKILL.md)
    · [Mobile review evaluations](skills/engineering/mobile-code-review/evals/README.md)
 

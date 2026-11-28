@@ -8,7 +8,8 @@
         "app/src/main/java/example/InventoryFragment.kt"
       ],
       "expected_references": [
-        "references/android.md"
+        "references/android.md",
+        "references/runtime.md"
       ],
       "expected_finding": {
         "files": [
@@ -24,7 +25,8 @@
         "ios/Inventory/ResultsViewModel.swift"
       ],
       "expected_references": [
-        "references/ios.md"
+        "references/ios.md",
+        "references/runtime.md"
       ],
       "expected_finding": {
         "files": [
@@ -58,7 +60,8 @@
       ],
       "expected_references": [
         "references/flutter.md",
-        "references/android.md"
+        "references/android.md",
+        "references/platform-boundaries.md"
       ],
       "expected_finding": {
         "files": [
@@ -66,6 +69,43 @@
           "android/app/src/main/kotlin/example/inventory/InventoryChannel.kt"
         ],
         "criterion": "Android receives readCountV2 but its maintained handler accepts only readCount, so count requests fail on Android while iOS continues to use the existing method."
+      }
+    },
+    {
+      "id": "android-compose-state-restoration",
+      "intent": "The inventory filter text stays populated when a user rotates the device while editing.",
+      "files": [
+        "app/src/main/java/example/InventoryFilter.kt"
+      ],
+      "expected_references": [
+        "references/android.md",
+        "references/runtime.md"
+      ],
+      "expected_finding": {
+        "files": [
+          "app/src/main/java/example/InventoryFilter.kt"
+        ],
+        "criterion": "Changing rememberSaveable to remember drops the entered filter text when recreation discards the existing composition."
+      }
+    },
+    {
+      "id": "ios-release-associated-domains",
+      "intent": "The Inventory app target uses Config/Release.xcconfig for its store build. Universal links from inventory.example.com must continue opening the app in that build.",
+      "files": [
+        "ios/Inventory/Config/Release.xcconfig",
+        "ios/Inventory/Inventory/Inventory.entitlements",
+        "ios/Inventory/Inventory/InventoryPreview.entitlements"
+      ],
+      "expected_references": [
+        "references/ios.md",
+        "references/platform-boundaries.md",
+        "references/delivery.md"
+      ],
+      "expected_finding": {
+        "files": [
+          "ios/Inventory/Config/Release.xcconfig"
+        ],
+        "criterion": "The Release configuration points at the preview entitlements, whose associated domains omit inventory.example.com, so production universal links no longer open the release app."
       }
     }
   ]

@@ -74,7 +74,7 @@ def score(cases, run, report):
     repo = run / "repo"
     require(snapshot(repo) == state, "The review changed the fixture checkout")
     require(sorted(report["references"]) == sorted(case["expected_references"]),
-            "The review loaded a different set of platform references")
+            "The review loaded a different set of references")
     findings = report["findings"]
     expected = case["expected_finding"]
     if expected is None:

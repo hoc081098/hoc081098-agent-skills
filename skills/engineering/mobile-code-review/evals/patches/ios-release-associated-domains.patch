@@ -1,0 +1,5 @@
+--- a/ios/Inventory/Config/Release.xcconfig
++++ b/ios/Inventory/Config/Release.xcconfig
+@@ -3 +3 @@
+-CODE_SIGN_ENTITLEMENTS = Inventory/Inventory.entitlements
++CODE_SIGN_ENTITLEMENTS = Inventory/InventoryPreview.entitlements
